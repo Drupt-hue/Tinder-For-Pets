@@ -1,0 +1,13 @@
+{
+  "name": "pawmatch-dbms",
+  "version": "1.0.0",
+  "description": "Tinder for Pets - Pet Matching and Adoption DBMS & Web App",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "reset-db": "node -e \"require('./src/db').resetDatabase(); console.log('Database reset and seeded.');\""
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}
