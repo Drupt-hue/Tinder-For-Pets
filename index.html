@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PawMatch — Tinder for Pets &amp; Adoption DBMS</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">🐾</div>
+        <div>
+          <h1>PawMatch</h1>
+          <p class="brand-sub">Tinder for Pets • Pet Matching &amp; Adoption DBMS</p>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" role="tablist">
+        <button class="nav-tab active" data-tab="discover">Discover</button>
+        <button class="nav-tab" data-tab="matches">Matches &amp; Chat <span class="badge" id="badge-matches">0</span></button>
+        <button class="nav-tab" data-tab="applications">Applications &amp; Adoptions</button>
+        <button class="nav-tab" data-tab="shelter">Shelter Portal</button>
+        <button class="nav-tab" data-tab="dbms">DBMS Explorer</button>
+      </nav>
+
+      <div class="user-switcher">
+        <label for="active-user-select">Adopter Profile</label>
+        <select id="active-user-select"></select>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- TAB 1: DISCOVER -->
+      <section id="tab-discover" class="tab-panel active">
+        <div class="discover-layout">
+          <aside class="preferences-card">
+            <div class="card-header-row">
+              <h2>Match Preferences</h2>
+              <button class="btn btn-ghost btn-sm" id="btn-edit-prefs">Edit Profile</button>
+            </div>
+            <div id="user-pref-summary" class="pref-summary"></div>
+
+            <hr class="divider" />
+            <h3>Deck Filters</h3>
+            <div class="filter-group">
+              <label for="filter-species">Species</label>
+              <select id="filter-species">
+                <option value="any">All Species</option>
+                <option value="dog">Dogs</option>
+                <option value="cat">Cats</option>
+                <option value="rabbit">Rabbits</option>
+                <option value="bird">Birds</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label for="filter-size">Size</label>
+              <select id="filter-size">
+                <option value="any">Any Size</option>
+                <option value="small">Small</option>
+                <option value="medium">Medium</option>
+                <option value="large">Large</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label for="filter-energy">Energy Level</label>
+              <select id="filter-energy">
+                <option value="any">Any Energy</option>
+                <option value="low">Low</option>
+                <option value="medium">Medium</option>
+                <option value="high">High</option>
+              </select>
+            </div>
+            <label class="checkbox-row">
+              <input type="checkbox" id="filter-household" checked />
+              <span>Filter for kids / pets compatibility</span>
+            </label>
+
+            <div class="tip-box">
+              <strong>Swipe Shortcuts:</strong> Drag card left/right, or use
+              <kbd>←</kbd> Pass, <kbd>↑</kbd> Super-Like, <kbd>→</kbd> Like.
+            </div>
+          </aside>
+
+          <div class="deck-stage">
+            <div id="swipe-deck" class="swipe-deck"></div>
+            <div id="deck-actions" class="deck-actions">
+              <button class="action-btn pass" id="btn-pass" title="Pass (Left Arrow)">✕</button>
+              <button class="action-btn super" id="btn-super" title="Super-Like with Note (Up Arrow)">★</button>
+              <button class="action-btn like" id="btn-like" title="Like (Right Arrow)">♥</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: MATCHES & CHAT -->
+      <section id="tab-matches" class="tab-panel">
+        <div class="matches-layout">
+          <aside class="matches-sidebar">
+            <div class="sidebar-section">
+              <h2>Your Matches</h2>
+              <div id="matches-list" class="matches-list"></div>
+            </div>
+            <div class="sidebar-section">
+              <h3>Likes &amp; Expressions of Interest</h3>
+              <div id="likes-list" class="likes-list"></div>
+            </div>
+          </aside>
+          <div class="chat-workspace" id="chat-workspace">
+            <div class="empty-state">
+              <p>Select a matched pet on the left to chat with the shelter or submit an adoption application.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: APPLICATIONS & ADOPTIONS -->
+      <section id="tab-applications" class="tab-panel">
+        <div class="two-col-grid">
+          <div class="panel-card">
+            <h2>Adoption Applications</h2>
+            <p class="muted">Track your submitted applications and shelter approval status.</p>
+            <div id="applications-list" class="stack-list"></div>
+          </div>
+
+          <div class="panel-card">
+            <h2>Completed Adoptions &amp; Reviews</h2>
+            <p class="muted">Official adoption contracts, follow-up status, and adopter feedback.</p>
+            <div id="adoptions-list" class="stack-list"></div>
+          </div>
+        </div>
+
+        <div class="panel-card mt-lg">
+          <h2>Shelter &amp; Owner Ratings Leaderboard</h2>
+          <div id="shelter-leaderboard" class="table-wrap"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: SHELTER PORTAL -->
+      <section id="tab-shelter" class="tab-panel">
+        <div class="shelter-topbar panel-card">
+          <div>
+            <h2>Shelter &amp; Owner Management Portal</h2>
+            <p class="muted">Review incoming likes, approve adoption applications, finalize adoptions, and list new pets.</p>
+          </div>
+          <div class="shelter-controls">
+            <select id="active-provider-select"></select>
+            <button class="btn btn-primary" id="btn-open-add-pet">+ Add New Pet</button>
+          </div>
+        </div>
+
+        <div class="two-col-grid mt-md">
+          <div class="panel-card">
+            <h3>Incoming Likes Awaiting Approval</h3>
+            <div id="provider-likes" class="stack-list"></div>
+          </div>
+          <div class="panel-card">
+            <h3>Adoption Applications Queue</h3>
+            <div id="provider-applications" class="stack-list"></div>
+          </div>
+        </div>
+
+        <div class="panel-card mt-md">
+          <h3>Listed Pets &amp; Medical Status</h3>
+          <div id="provider-pets" class="pet-grid"></div>
+        </div>
+      </section>
+
+      <!-- TAB 5: DBMS EXPLORER -->
+      <section id="tab-dbms" class="tab-panel">
+        <div class="dbms-layout">
+          <aside class="panel-card dbms-sidebar">
+            <div class="card-header-row">
+              <h3>Schema Objects</h3>
+              <button class="btn btn-danger btn-sm" id="btn-reset-db">Reset Demo DB</button>
+            </div>
+            <p class="muted small">11 normalized 3NF tables, 3 views, 2 triggers</p>
+            <div id="dbms-tables-list" class="dbms-object-list"></div>
+            <h4 class="mt-md">Views</h4>
+            <div id="dbms-views-list" class="dbms-object-list"></div>
+            <h4 class="mt-md">Triggers</h4>
+            <div id="dbms-triggers-list" class="dbms-trigger-list"></div>
+          </aside>
+
+          <div class="dbms-main">
+            <div class="panel-card">
+              <div class="card-header-row">
+                <h3>Read-Only SQL Query Runner</h3>
+                <button class="btn btn-primary btn-sm" id="btn-run-sql">Run Query</button>
+              </div>
+              <div id="sql-presets" class="preset-pills"></div>
+              <textarea id="sql-editor" rows="5" spellcheck="false"></textarea>
+              <div id="sql-status" class="muted small mt-sm"></div>
+            </div>
+
+            <div class="panel-card mt-md">
+              <div class="card-header-row">
+                <h3 id="dbms-result-title">Query Result</h3>
+                <span class="badge" id="dbms-row-count">0 rows</span>
+              </div>
+              <div id="dbms-result-table" class="table-wrap mt-sm"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL ROOT -->
+  <div id="modal-backdrop" class="modal-backdrop hidden">
+    <div class="modal-dialog" id="modal-dialog">
+      <button class="modal-close" id="modal-close" aria-label="Close modal">✕</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
